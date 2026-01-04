@@ -144,7 +144,7 @@ class FeatureCard extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w600), 
         ),
         subtitle: Text(subtitle),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16), 
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),  
         onTap: () {},
       ), 
     );

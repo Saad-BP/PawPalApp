@@ -1,4 +1,6 @@
+# =====================
 # Miscellaneous
+# =====================
 *.class
 *.log
 *.pyc
@@ -12,40 +14,47 @@
 .swiftpm/
 migrate_working_dir/
 
-# IntelliJ / Android Studio
+# =====================
+# IDEs
+# =====================
 *.iml
 *.ipr
 *.iws
 .idea/
-
-# VS Code
 .vscode/
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# =====================
+# Flutter / Dart
+# =====================
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
+.packages
 .pub-cache/
 .pub/
-build/
-coverage/
+/build/
+/coverage/
 pubspec.lock
 
-# Symbolication / Obfuscation
-app.*.symbols
-app.*.map.json
-
-# Android build artifacts
+# =====================
+# Android
+# =====================
 /android/.gradle/
 /android/app/debug
 /android/app/profile
 /android/app/release
-**/android/app/build/
 **/android/build/
 
+# =====================
 # iOS
+# =====================
 ios/Pods/
 ios/Runner.xcworkspace/
-ios/Flutter/Flutter.podspec
 ios/Flutter/Generated.xcconfig
+ios/Flutter/Flutter.podspec
+
+# =====================
+# Symbolication / Obfuscation
+# =====================
+app.*.symbols
+app.*.map.json

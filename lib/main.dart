@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// ---------------- MAIN ----------------
 void main() {
   runApp(const PawPalApp());
 }
@@ -23,7 +24,6 @@ class PawPalApp extends StatelessWidget {
 }
 
 // ---------------- HOME PAGE ----------------
-
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -46,16 +46,17 @@ class HomePage extends StatelessWidget {
         children: [
           const SizedBox(height: 20),
 
-          // App icon with gradient circle
+          // App icon
           Center(
             child: Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
-                  colors: [Colors.deepPurple.shade300, Colors.deepPurple.shade100],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.deepPurple.shade300,
+                    Colors.deepPurple.shade100
+                  ],
                 ),
               ),
               child: const Icon(
@@ -70,16 +71,12 @@ class HomePage extends StatelessWidget {
 
           const Text(
             "Your Dog’s Smart Daily Assistant",
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
             textAlign: TextAlign.center,
           ),
 
           const SizedBox(height: 30),
 
-          // Feature Cards
           FeatureCard(
             icon: Icons.alarm,
             title: "Reminders",
@@ -87,7 +84,9 @@ class HomePage extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const ReminderPage()),
+                MaterialPageRoute(
+                  builder: (_) => const ReminderPage(),
+                ),
               );
             },
           ),
@@ -99,7 +98,9 @@ class HomePage extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const ShopPage()),
+                MaterialPageRoute(
+                  builder: (_) => const ShopPage(),
+                ),
               );
             },
           ),
@@ -111,31 +112,21 @@ class HomePage extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const TipsPage()),
+                MaterialPageRoute(
+                  builder: (_) => const TipsPage(),
+                ),
               );
             },
           ),
 
           const SizedBox(height: 30),
 
-          // Ad placeholder
           Container(
             height: 70,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.grey.shade300, Colors.grey.shade200],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+              color: Colors.grey.shade300,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 4,
-                  offset: Offset(0, 2),
-                ),
-              ],
             ),
             child: const Text(
               "AdMob Banner",
@@ -149,7 +140,6 @@ class HomePage extends StatelessWidget {
 }
 
 // ---------------- FEATURE CARD ----------------
-
 class FeatureCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -169,20 +159,13 @@ class FeatureCard extends StatelessWidget {
     return Card(
       elevation: 4,
       margin: const EdgeInsets.symmetric(vertical: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: ListTile(
-        leading: Container(
-          width: 50,
-          height: 50,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(
-              colors: [Colors.deepPurple.shade300, Colors.deepPurple.shade100],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Icon(icon, color: Colors.white, size: 28),
+        leading: CircleAvatar(
+          backgroundColor: Colors.deepPurple.shade100,
+          child: Icon(icon, color: Colors.deepPurple),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(subtitle),
@@ -194,7 +177,6 @@ class FeatureCard extends StatelessWidget {
 }
 
 // ---------------- REMINDER PAGE ----------------
-
 class ReminderPage extends StatefulWidget {
   const ReminderPage({super.key});
 
@@ -203,18 +185,16 @@ class ReminderPage extends StatefulWidget {
 }
 
 class _ReminderPageState extends State<ReminderPage> {
-  TimeOfDay? selectedTime;
-  List<String> reminders = [];
+  final List<String> reminders = [];
 
   Future<void> pickTime(BuildContext context) async {
-    final TimeOfDay? time = await showTimePicker(
+    final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),
     );
 
     if (time != null) {
       setState(() {
-        selectedTime = time;
         reminders.add(time.format(context));
       });
     }
@@ -223,93 +203,49 @@ class _ReminderPageState extends State<ReminderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Reminders"),
-        centerTitle: true,
-        elevation: 2,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            ElevatedButton.icon(
-              onPressed: () => pickTime(context),
-              icon: const Icon(Icons.add_alarm),
-              label: const Text("Add Feeding/Walking Reminder"),
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-                backgroundColor: Colors.deepPurple,
-                foregroundColor: Colors.white,
-                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      appBar: AppBar(title: const Text("Reminders")),
+      body: Column(
+        children: [
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () => pickTime(context),
+            child: const Text("Add Reminder"),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: reminders.length,
+              itemBuilder: (_, i) => ListTile(
+                leading: const Icon(Icons.alarm),
+                title: Text(reminders[i]),
               ),
             ),
-            const SizedBox(height: 20),
-            Expanded(
-              child: reminders.isEmpty
-                  ? const Center(
-                      child: Text(
-                        "No reminders added yet.",
-                        style: TextStyle(fontSize: 18),
-                      ),
-                    )
-                  : ListView.builder(
-                      itemCount: reminders.length,
-                      itemBuilder: (context, index) {
-                        return Card(
-                          margin: const EdgeInsets.symmetric(vertical: 8),
-                          child: ListTile(
-                            leading: const Icon(Icons.alarm),
-                            title: Text(reminders[index]),
-                          ),
-                        );
-                      },
-                    ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
 // ---------------- SHOP PAGE ----------------
-
 class ShopPage extends StatelessWidget {
   const ShopPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Smart Dog Gadgets Store")),
-      body: const Center(
-        child: Text(
-          "Affiliate Products Coming Soon!",
-          style: TextStyle(fontSize: 20),
-        ),
-      ),
+    return const Scaffold(
+      body: Center(child: Text("Affiliate Products Coming Soon")),
     );
   }
 }
 
 // ---------------- TIPS PAGE ----------------
-
 class TipsPage extends StatelessWidget {
   const TipsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Daily Dog Care Tips")),
-      body: const Center(
-        child: Text(
-          "Tips Coming Soon!",
-          style: TextStyle(fontSize: 20),
-        ),
-      ),
+    return const Scaffold(
+      body: Center(child: Text("Tips Coming Soon")),
     );
   }
 }

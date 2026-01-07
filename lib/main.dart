@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// ---------------- MAIN ----------------
 void main() {
   runApp(const PawPalApp());
 }
@@ -24,6 +23,7 @@ class PawPalApp extends StatelessWidget {
 }
 
 // ---------------- HOME PAGE ----------------
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -149,6 +149,7 @@ class HomePage extends StatelessWidget {
 }
 
 // ---------------- FEATURE CARD ----------------
+
 class FeatureCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -193,6 +194,7 @@ class FeatureCard extends StatelessWidget {
 }
 
 // ---------------- REMINDER PAGE ----------------
+
 class ReminderPage extends StatefulWidget {
   const ReminderPage({super.key});
 
@@ -275,6 +277,7 @@ class _ReminderPageState extends State<ReminderPage> {
 }
 
 // ---------------- SHOP PAGE ----------------
+
 class ShopPage extends StatelessWidget {
   const ShopPage({super.key});
 
@@ -293,6 +296,7 @@ class ShopPage extends StatelessWidget {
 }
 
 // ---------------- TIPS PAGE ----------------
+
 class TipsPage extends StatelessWidget {
   const TipsPage({super.key});
 
